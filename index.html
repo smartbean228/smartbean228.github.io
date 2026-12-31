@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="UTF-8">
+<!-- 手機優先：必須保留這行 -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ===== SEO 基礎設定 ===== -->
+<title data-i18n="title">紀念日倒數·日記本｜離線生日提醒與情侶天數記錄 App</title>
+<meta name="description" data-i18n-meta="description" content="免費紀念日倒數 App：記錄在一起天數、生日提醒、約會倒數，可加相片與日記、一鍵分享卡片、自訂桌布。全離線可用，無需登入。附情侶天數計算、生日提醒、紀念卡片教學。">
+<meta name="keywords" content="紀念日倒數, 生日提醒, 情侶天數, 在一起多少天, 倒數日記本, 離線日記, 紀念卡片, anniversary countdown app">
+<link rel="canonical" href="https://smartbean228.github.io/">
+<!-- Open Graph（社群分享卡片） -->
+<meta property="og:type" content="website">
+<meta property="og:title" data-i18n-og="ogTitle" content="紀念日倒數·日記本｜離線生日提醒與情侶天數記錄 App">
+<meta property="og:description" data-i18n-og="ogDesc" content="記住每一個重要日子：紀念日、生日、約會倒數，加相片、寫日記、分享卡片、自訂桌布，全離線可用。">
+<meta property="og:url" content="https://smartbean228.github.io/">
+<meta property="og:image" content="https://smartbean228.github.io/og-cover.png">
+<style>
+/* ===== Mobile‑first：先寫手機樣式，大屏用 media query 加寬 ===== */
+:root{
+ --pink:#ffb6c6;
+ --blue:#a8d8ea;
+ --bg:#fff7f9;
+ --ink:#3a3a44;
+ --sub:#6b6b78;
+ --card:#ffffff;
+ --radius:18px;
+ --shadow:0 6px 20px rgba(255,150,180,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+ background:var(--bg);
+ color:var(--ink);
+ line-height:1.65;
+ -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+/* Header */
+header{padding:22px 0 6px}
+.brand{display:flex;align-items:center;gap:12px;position:relative}
+/* 語言切換下拉按鈕 */
+.lang-dropdown{
+ margin-left:auto;
+ position:relative;
+}
+.lang-btn{
+ background:var(--card);
+ border:1px solid #e2d8dd;
+ border-radius:12px;
+ padding:7px 10px;
+ font-size:14px;
+ color:var(--ink);
+ cursor:pointer;
+ display:flex;
+ align-items:center;
+ gap:6px;
+ box-shadow:0 2px 8px rgba(0,0,0,0.06);
+}
+.lang-btn:hover{background:#fff0f4;}
+.lang-menu{
+ position:absolute;
+ top:calc(100% + 6px);
+ right:0;
+ background:#fff;
+ border-radius:12px;
+ box-shadow:0 4px 14px rgba(0,0,0,0.12);
+ min-width:130px;
+ overflow:hidden;
+ z-index:99;
+ display:none;
+}
+.lang-menu.show{display:block;}
+.lang-menu button{
+ width:100%;
+ border:none;
+ background:transparent;
+ text-align:left;
+ padding:9px 14px;
+ font-size:14px;
+ cursor:pointer;
+ color:var(--ink);
+}
+.lang-menu button:hover{background:#fff0f4;}
+.lang-menu button.active{background:#ffe8ee;font-weight:600;}
+
+.brand-icon{
+ width:48px;height:48px;border-radius:14px;flex:0 0 auto;
+ background:linear-gradient(135deg,var(--pink),var(--blue));
+ display:flex;align-items:center;justify-content:center;font-size:26px;
+ box-shadow:var(--shadow);
+}
+.brand h1{font-size:19px;line-height:1.3}.brand p{font-size:13px;color:var(--sub)}
+/* Hero */
+.hero{padding:28px 0 10px;text-align:center}
+.hero h2{font-size:26px;line-height:1.35;margin-bottom:10px}
+.hero p{color:var(--sub);font-size:15px;max-width:560px;margin:0 auto 22px}
+/* 按鈕配色：Google Play 綠色、華為紅色，對應應用市場品牌色 */
+.store-group{display:flex;flex-direction:column;align-items:center;gap:12px}
+.store-btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;
+ background:linear-gradient(135deg,#16a35c,#2fbf71);color:#fff;text-decoration:none;
+ font-size:17px;font-weight:600;
+ padding:15px 26px;border-radius:14px;
+ min-height:52px;
+ width:100%;max-width:320px;
+ box-shadow:0 6px 18px rgba(22,163,92,.28);
+}
+.store-btn .badge{font-size:12px;opacity:.9;font-weight:400}
+.store-btn-alt{
+ background:linear-gradient(135deg,#d9141c,#f0353b);
+ box-shadow:0 6px 18px rgba(217,20,28,.28);
+}
+.store-hint{font-size:13px;color:var(--sub);margin-top:2px}
+/* 截圖區 */
+.shots{display:grid;grid-template-columns:1fr;gap:16px;margin:30px 0}
+.shots img{
+ width:100%;
+ height:auto;
+ border-radius:var(--radius);
+ box-shadow:var(--shadow);
+ display:block;
+}
+/* 功能區 */
+.features{padding:24px 0}
+.features h3{font-size:20px;margin-bottom:16px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.feature{
+ background:var(--card);border-radius:var(--radius);padding:18px;
+ box-shadow:0 3px 12px rgba(160,160,190,.12);
+}
+.feature .icon{font-size:22px;margin-bottom:6px}
+.feature h4{font-size:16px;margin-bottom:4px}
+.feature p{font-size:14px;color:var(--sub)}
+/* ===== 單頁文章區：教學內容直接寫在首頁 ===== */
+.guides{padding:10px 0 20px}
+.guides h3{font-size:20px;margin-bottom:18px;text-align:center}.article{
+ background:var(--card);border-radius:var(--radius);
+ padding:20px 18px;box-shadow:0 3px 12px rgba(160,160,190,.12);
+ margin-bottom:16px;
+}
+.article h4{
+ font-size:17px;margin-bottom:10px;padding-left:12px;
+ border-left:4px solid var(--pink);line-height:1.4;
+}
+.article h5{font-size:15px;margin:14px 0 6px}
+.article p{font-size:14.5px;margin:8px 0}
+.article ul,.article ol{margin:8px 0 8px 22px;font-size:14.5px}
+.article li{margin:6px 0}
+.article .note{
+ background:#eef7fb;border-left:4px solid var(--blue);
+ padding:11px 13px;border-radius:10px;font-size:13.5px;color:#3d5561;margin:12px 0;
+}
+.qa{margin:12px 0}
+.qa .q{font-weight:600;font-size:14.5px}
+.qa .a{font-size:14px;color:var(--sub);margin-top:2px}
+.tag{display:inline-block;font-size:12px;color:var(--sub);background:#f6f0f3;border-radius:8px;padding:2px 10px;margin:4px 6px 0 0}
+/* 底部再次下載區 */
+.cta-final{padding:24px 0 10px;text-align:center}.cta-final h3{font-size:19px;margin-bottom:16px}
+/* Footer */
+footer{padding:22px 0 34px;text-align:center;color:var(--sub);font-size:13px}
+footer a{color:var(--sub);text-decoration:underline}
+/* ===== 大屏（電腦）：五欄截圖 ===== */
+@media (min-width:760px){
+ .hero h2{font-size:32px}
+ .shots{grid-template-columns:repeat(5,1fr)}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .wrap{padding:0 32px}
+ .store-group{flex-direction:row;justify-content:center;flex-wrap:wrap}
+ .store-hint{width:100%;text-align:center}
+ .article{padding:24px 26px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap brand">
+<div class="brand-icon">💝</div>
+<div>
+<h1 data-i18n="appName">紀念日倒數·日記本</h1>
+<p data-i18n="appSubtitle">離線生日提醒 · 情侶天數記錄 · 相片相簿</p>
+</div>
+<!-- 語言切換下拉 -->
+<div class="lang-dropdown">
+<button class="lang-btn">🌐 <span class="lang-current">繁體中文</span></button>
+<div class="lang-menu">
+<button data-lang="zh-Hant">繁體中文</button>
+<button data-lang="zh-CN">简体中文</button>
+<button data-lang="en">English</button>
+</div>
+</div>
+</div>
+</header>
+<section class="hero">
+<div class="wrap">
+<h2 data-i18n="heroTitle">記住每一個重要日子，<br>倒數屬於你們的每一天</h2>
+<p data-i18n="heroDesc">把紀念日、生日、約會加進 App，自動倒數天數；可傳入相片、寫下日記、一鍵生成精美海報分享或保存，還能自訂應用桌布。可離線使用，無需登入。</p>
+<div class="store-group">
+<a class="store-btn" href="https://play.google.com/store/apps/details?id=com.smartbean.love&amp;utm_source=github_pages&amp;utm_medium=seo&amp;utm_campaign=anniversary_landing&amp;utm_content=main_button" target="_blank" rel="noopener" data-store="google">
+<span data-i18n="btnPlay">在 Google Play 下載</span>
+<span class="badge">Android</span>
+</a>
+<a class="store-btn store-btn-alt" href="https://appgallery.huawei.com/app/C117865971" target="_blank" rel="noopener" data-store="huawei">
+<span data-i18n="btnHuawei">在華為應用市場下載</span>
+<span class="badge">HUAWEI</span>
+</a>
+<p class="store-hint" data-i18n="storeHint">華為手機用戶建議使用應用市場版本</p>
+</div>
+</div>
+</section>
+<section class="wrap">
+<div class="shots">
+<img data-i18n-src="img1" alt="App 倒數主畫面截圖" data-i18n-alt="shot1Alt">
+<img data-i18n-src="img2" alt="相片與日記功能截圖" data-i18n-alt="shot2Alt">
+<img data-i18n-src="img3" alt="紀念卡片分享介面截圖" data-i18n-alt="shot3Alt">
+<img data-i18n-src="img4" alt="App 備份與匯出功能截圖" data-i18n-alt="shot4Alt">
+<img data-i18n-src="img5" alt="桌布自訂設定介面截圖" data-i18n-alt="shot5Alt">
+</div>
+</section>
+<section class="features">
+<div class="wrap">
+<h3 data-i18n="featureTitle">功能介紹</h3>
+<div class="grid">
+<div class="feature">
+<div class="icon">⏳</div>
+<h4 data-i18n="f1Title">紀念日倒數</h4>
+<p data-i18n="f1Desc">輸入日期，自動計算距離下個紀念日或倒數日還有多久，例如結婚週年紀念日、第一次約會、發薪日、繳費到期、重要會議等，App會7天內到期提醒，讓你可提前準備。</p>
+</div>
+<div class="feature">
+<div class="icon">🎂</div>
+<h4 data-i18n="f2Title">生日提醒</h4>
+<p data-i18n="f2Desc">為家人與朋友記下生日，提前提醒，不再錯過重要約會。</p>
+</div>
+<div class="feature">
+<div class="icon">📷</div>
+<h4 data-i18n="f3Title">相片相簿與日記</h4>
+<p data-i18n="f3Desc">每個日子都能加上相片與備忘，留下當下的心情與回憶；日記本可一鍵生成日海報，分享或保存。</p>
+</div>
+<div class="feature">
+<div class="icon">💌</div>
+<h4 data-i18n="f4Title">一鍵分享卡片</h4>
+<p data-i18n="f4Desc">挑選相片，生成精美紀念日海報，直接分享給另一半或朋友。</p>
+</div>
+<div class="feature">
+<div class="icon">🎨</div>
+<h4 data-i18n="f5Title">自訂桌布</h4>
+<p data-i18n="f5Desc">內建多張免費桌布，打造專屬於你的個人化介面。桌布還支持從相簿傳入。</p>
+</div>
+<div class="feature">
+<div class="icon">🔒</div>
+<h4 data-i18n="f6Title">離線 · 無需登入</h4>
+<p data-i18n="f6Desc">資料保留在手機本機，不需註冊帳號，無網路也能使用。</p>
+</div>
+</div>
+</div>
+</section>
+<section class="guides" id="guides">
+<div class="wrap">
+<h3 data-i18n="guideTitle">使用教學</h3>
+<article class="article">
+<h4 data-i18n="g1Title">一、在一起多少天？情侶天數怎麼算</h4>
+<span class="tag" data-i18n="tagCoupleDays">在一起多少天</span>
+<span class="tag" data-i18n="tagCoupleCount">情侶倒數</span>
+<span class="tag" data-i18n="tagStartDate">起始日期</span>
+<p data-i18n="g1p1">天數計算唯一的關鍵是起始日期，一般為：</p>
+<ul>
+<li data-i18n="g1li1">確定交往當天（最常見）</li>
+<li data-i18n="g1li2">第一次見面或第一次約會</li>
+<li data-i18n="g1li3">正式告白的那天</li>
+</ul>
+<h5 data-i18n="g1h5">App 裡設定步驟</h5>
+<ol>
+<li data-i18n="g1ol1">新增一個累計日項目，輸入名稱（例如「遇見你的那一刻」）。</li>
+<li data-i18n="g1ol2">選擇起始日期。</li>
+<li data-i18n="g1ol3">儲存後，主畫面會顯示「至今已經 X 天」。</li>
+</ol>
+<div class="qa">
+<div class="q" data-i18n="g1q1">Q：可以同時記錄多段起始日嗎？</div>
+<div class="a" data-i18n="g1a1">可以，每個項目獨立計算，互不影響，也能用來記錄結婚紀念日、認識紀念日等。</div>
+</div>
+<div class="qa">
+<div class="q" data-i18n="g1q2">Q：換手機後天數會不見嗎？</div>
+<div class="a" data-i18n="g1a2">資料保留在手機本機，建議定期用內建備份功能導出，換機再匯入即可保留天數與相片。</div>
+</div>
+<div class="qa">
+<div class="q" data-i18n="g1q3">Q：沒有網路能算嗎？</div>
+<div class="a" data-i18n="g1a3">可以，天數計算完全在本機完成，飛航模式下也能正常顯示。</div>
+</div>
+</article>
+<article class="article">
+<h4 data-i18n="g2Title">二、離線生日提醒怎麼設定？不怕遺漏重要日子。</h4>
+<span class="tag" data-i18n="tagBirthRemind">生日提醒</span>
+<span class="tag" data-i18n="tagNotifyPerm">通知權限</span>
+<span class="tag" data-i18n="tagLunar">農曆生日</span>
+<p data-i18n="g2p1">「收不到推送提醒」大多數是權限問題，先依序檢查：</p>
+<ul>
+<li data-i18n="g2li1">系統設定 › 應用程式 › 本 App › 通知 › 允許通知。</li>
+<li data-i18n="g2li2">確認通知通道沒有被關掉。</li>
+<li data-i18n="g2li3">把 App 加入電池優化白名單，避免後台被系統清理。</li>
+<li data-i18n="g2li4">華為、小米、OPPO、vivo 等品牌另需在自啟動管理中允許。</li>
+</ul>
+<h5 data-i18n="g2h5">提前幾天提醒最合適？</h5>
+<ul>
+<li data-i18n="g2li5">當天早上：只要一句祝福，不需準備禮物。</li>
+<li data-i18n="g2li6">提前 1–3 天：需要訂蛋糕、訂餐廳。</li>
+<li data-i18n="g2li7">提前 7 天：要買禮物、安排行程。</li>
+<li data-i18n="g2li8">提前 14 天以上：跨城市或跨國寄送。</li>
+</ul>
+<div class="note" data-i18n="g2note">本App預設「 7 天內到期提醒 」給你充足時間作準備，買禮物、訂花、訂餐廳。</div>
+<p data-i18n="g2p2"><strong>農曆與公曆</strong>：公曆直接輸入出生年月日；農曆選擇農曆模式後輸入農曆月日，App 會換算成每年對應的公曆日期。農曆每年對應的公曆日期都不同，不要用記公曆日期的方式記農曆生日。</p>
+<p data-i18n="g2p3">提醒排程在手機本機，不需連網也不需帳號，飛航模式下照樣會響。真正會影響的是：手機關機或沒電、後台限制太嚴、清除了 App 資料。</p>
+<div class="qa">
+<div class="q" data-i18n="g2q1">Q：一定要填電話嗎？</div>
+<div class="a" data-i18n="g2a1">不用，只需名字和日期，App 不強制填電話，也不讀取聯絡人。</div>
+</div>
+<div class="qa">
+<div class="q" data-i18n="g2q2">Q：提醒會不會半夜響？</div>
+<div class="a" data-i18n="g2a2">提醒時間可自行設定，建議設在早上 9 點左右。</div>
+</div>
+<div class="qa">
+<div class="q" data-i18n="g2q3">Q：資料會上傳到伺服器嗎？</div>
+<div class="a" data-i18n="g2a3">主打全離線，生日資料保存在手機本機，不需帳號，也沒有雲端同步。</div>
+</div>
+</article>
+<article class="article">
+<h4 data-i18n="g3Title">三、紀念卡片怎麼做？用相片分享給另一半</h4>
+<span class="tag" data-i18n="tagCard">紀念卡片</span>
+<span class="tag" data-i18n="tagPhotoBg">相片背景</span>
+<span class="tag" data-i18n="tagSocialShare">社群分享</span>
+<h5 data-i18n="g3h5">先挑相片</h5>
+<ul>
+<li data-i18n="g3li1">合照：注意兩人臉部光線不要一明一暗。</li>
+<li data-i18n="g3li2">有意義的場景：第一次旅行、第一次約會的地點，比擺拍更有故事。</li>
+<li data-i18n="g3li3">局部特寫：牽手、兩杯咖啡、電影票，留白多、加文字最好看。</li>
+</ul>
+<div class="note" data-i18n="g3note">挑相片三個檢查點：主體清楚、背景不亂、上方有一塊相對乾淨的區域可以放文字。</div>
+<h5 data-i18n="g3h52">製作與分享步驟</h5>
+<ol>
+<li data-i18n="g3ol1">打開對應的紀念日項目，點「分享卡片」。</li>
+<li data-i18n="g3ol2">挑一張相片作背景，背景可在免費桌布區挑選，或手機相冊傳入。</li>
+<li data-i18n="g3ol3">確認天數文字正確，需要時調整文字。</li>
+<li data-i18n="g3ol4">儲存到相簿，或直接分享到 WhatsApp、facebook、IG、微信、小紅書或另一半。</li>
+</ol>
+<div class="qa">
+<div class="q" data-i18n="g3q1">Q：生成的卡片可儲存嗎？</div>
+<div class="a" data-i18n="g3a1">可以，生成的卡片是可直接存到相簿或分享。</div>
+</div>
+</article>
+</div>
+</section>
+<section class="cta-final">
+<div class="wrap">
+<h3 data-i18n="ctaTitle">開始記住你的每個重要日子</h3>
+<div class="store-group">
+<a class="store-btn" href="https://play.google.com/store/apps/details?id=com.smartbean.love&amp;utm_source=github_pages&amp;utm_medium=seo&amp;utm_campaign=anniversary_landing&amp;utm_content=bottom_button" target="_blank" rel="noopener" data-store="google">
+<span data-i18n="btnPlay">在 Google Play 下載</span>
+<span class="badge">Android</span>
+</a>
+<a class="store-btn store-btn-alt" href="https://appgallery.huawei.com/app/C117865971" target="_blank" rel="noopener" data-store="huawei">
+<span data-i18n="btnHuawei">在華為應用市場下載</span>
+<span class="badge">HUAWEI</span>
+</a>
+</div>
+</div>
+</section>
+<footer>
+<div class="wrap">
+<p>© 2026 smartbean228</p>
+<p><a href="https://smartbean228.github.io/privacy/privacy_lovely_147.html" data-i18n="privacyLinkText">隱私權政策</a></p>
+</div>
+</footer>
+
+<script>
+// ===== 多語言詞庫 i18n =====
+const i18nTexts = {
+  "zh-Hant": {
+    title:"紀念日倒數·日記本｜離線生日提醒與情侶天數記錄 App",
+    description:"免費紀念日倒數 App：記錄在一起天數、生日提醒、約會倒數，可加相片與日記、一鍵分享卡片、自訂桌布。全離線可用，無需登入。附情侶天數計算、生日提醒、紀念卡片教學。",
+    ogTitle:"紀念日倒數·日記本｜離線生日提醒與情侶天數記錄 App",
+    ogDesc:"記住每一個重要日子：紀念日、生日、約會倒數，加相片、寫日記、分享卡片、自訂桌布，全離線可用。",
+    appName:"紀念日倒數·日記本",
+    appSubtitle:"離線生日提醒 · 情侶天數記錄 · 相片相簿",
+    heroTitle:"記住每一個重要日子，<br>倒數屬於你們的每一天",
+    heroDesc:"把紀念日、生日、約會加進 App，自動倒數天數；可傳入相片、寫下日記、一鍵生成精美海報分享或保存，還能自訂應用桌布。可離線使用，無需登入。",
+    btnPlay:"在 Google Play 下載",
+    btnHuawei:"在華為應用市場下載",
+    storeHint:"華為手機用戶建議使用應用市場版本",
+    img1:"1.jpg",
+    img2:"2.jpg",
+    img3:"3.jpg",
+    img4:"4.jpg",
+    img5:"5.jpg",
+    shot1Alt:"App 倒數主畫面截圖",
+    shot2Alt:"相片與日記功能截圖",
+    shot3Alt:"紀念卡片分享介面截圖",
+    shot4Alt:"App 備份與匯出功能截圖",
+    shot5Alt:"桌布自訂設定介面截圖",
+    featureTitle:"功能介紹",
+    f1Title:"紀念日倒數",
+    f1Desc:"輸入日期，自動計算距離下個紀念日或倒數日還有多久，例如結婚週年紀念日、第一次約會、發薪日、繳費到期、重要會議等，App會7天內到期提醒，讓你可提前準備。",
+    f2Title:"生日提醒",
+    f2Desc:"為家人與朋友記下生日，提前提醒，不再錯過重要約會。",
+    f3Title:"相片相簿與日記",
+    f3Desc:"每個日子都能加上相片與備忘，留下當下的心情與回憶；日記本可一鍵生成日海報，分享或保存。",
+    f4Title:"一鍵分享卡片",
+    f4Desc:"挑選相片，生成精美紀念日海報，直接分享給另一半或朋友。",
+    f5Title:"自訂桌布",
+    f5Desc:"內建多張免費桌布，打造專屬於你的個人化介面。桌布還支持從相簿傳入。",
+    f6Title:"離線 · 無需登入",
+    f6Desc:"資料保留在手機本機，不需註冊帳號，無網路也能使用。",
+    guideTitle:"使用教學",
+    g1Title:"一、在一起多少天？情侶天數怎麼算",
+    tagCoupleDays:"在一起多少天",
+    tagCoupleCount:"情侶倒數",
+    tagStartDate:"起始日期",
+    g1p1:"天數計算唯一的關鍵是起始日期，一般為：",
+    g1li1:"確定交往當天（最常見）",
+    g1li2:"第一次見面或第一次約會",
+    g1li3:"正式告白的那天",
+    g1h5:"App 裡設定步驟",
+    g1ol1:"新增一個累計日項目，輸入名稱（例如「遇見你的那一刻」）。",
+    g1ol2:"選擇起始日期。",
+    g1ol3:"儲存後，主畫面會顯示「至今已經 X 天」。",
+    g1q1:"Q：可以同時記錄多段起始日嗎？",
+    g1a1:"可以，每個項目獨立計算，互不影響，也能用來記錄結婚紀念日、認識紀念日等。",
+    g1q2:"Q：換手機後天數會不見嗎？",
+    g1a2:"資料保留在手機本機，建議定期用內建備份功能導出，換機再匯入即可保留天數與相片。",
+    g1q3:"Q：沒有網路能算嗎？",
+    g1a3:"可以，天數計算完全在本機完成，飛航模式下也能正常顯示。",
+    g2Title:"二、離線生日提醒怎麼設定？不怕遺漏重要日子。",
+    tagBirthRemind:"生日提醒",
+    tagNotifyPerm:"通知權限",
+    tagLunar:"農曆生日",
+    g2p1:"「收不到推送提醒」大多數是權限問題，先依序檢查：",
+    g2li1:"系統設定 › 應用程式 › 本 App › 通知 › 允許通知。",
+    g2li2:"確認通知通道沒有被關掉。",
+    g2li3:"把 App 加入電池優化白名單，避免後台被系統清理。",
+    g2li4:"華為、小米、OPPO、vivo 等品牌另需在自啟動管理中允許。",
+    g2h5:"提前幾天提醒最合適？",
+    g2li5:"當天早上：只要一句祝福，不需準備禮物。",
+    g2li6:"提前 1–3 天：需要訂蛋糕、訂餐廳。",
+    g2li7:"提前 7 天：要買禮物、安排行程。",
+    g2li8:"提前 14 天以上：跨城市或跨國寄送。",
+    g2note:"本App預設「 7 天內到期提醒 」給你充足時間作準備，買禮物、訂花、訂餐廳。",
+    g2p2:"<strong>農曆與公曆</strong>：公曆直接輸入出生年月日；農曆選擇農曆模式後輸入農曆月日，App 會換算成每年對應的公曆日期。農曆每年對應的公曆日期都不同，不要用記公曆日期的方式記農曆生日。",
+    g2p3:"提醒排程在手機本機，不需連網也不需帳號，飛航模式下照樣會響。真正會影響的是：手機關機或沒電、後台限制太嚴、清除了 App 資料。",
+    g2q1:"Q：一定要填電話嗎？",
+    g2a1:"不用，只需名字和日期，App 不強制填電話，也不讀取聯絡人。",
+    g2q2:"Q：提醒會不會半夜響？",
+    g2a2:"提醒時間可自行設定，建議設在早上 9 點左右。",
+    g2q3:"Q：資料會上傳到伺服器嗎？",
+    g2a3:"主打全離線，生日資料保存在手機本機，不需帳號，也沒有雲端同步。",
+    g3Title:"三、紀念卡片怎麼做？用相片分享給另一半",
+    tagCard:"紀念卡片",
+    tagPhotoBg:"相片背景",
+    tagSocialShare:"社群分享",
+    g3h5:"先挑相片",
+    g3li1:"合照：注意兩人臉部光線不要一明一暗。",
+    g3li2:"有意義的場景：第一次旅行、第一次約會的地點，比擺拍更有故事。",
+    g3li3:"局部特寫：牽手、兩杯咖啡、電影票，留白多、加文字最好看。",
+    g3note:"挑相片三個檢查點：主體清楚、背景不亂、上方有一塊相對乾淨的區域可以放文字。",
+    g3h52:"製作與分享步驟",
+    g3ol1:"打開對應的紀念日項目，點「分享卡片」。",
+    g3ol2:"挑一張相片作背景，背景可在免費桌布區挑選，或手機相冊傳入。",
+    g3ol3:"確認天數文字正確，需要時調整文字。",
+    g3ol4:"儲存到相簿，或直接分享到 WhatsApp、facebook、IG、微信、小紅書或另一半。",
+    g3q1:"Q：生成的卡片可儲存嗎？",
+    g3a1:"可以，生成的卡片是可直接存到相簿或分享。",
+    ctaTitle:"開始記住你的每個重要日子",
+    privacyLinkText:"隱私權政策"
+  },
+  "zh-CN": {
+    title:"纪念日倒数·日记本｜离线生日提醒与情侣天数记录 App",
+    description:"免费纪念日倒数 App：记录在一起天数、生日提醒、约会倒数，可加照片与日记、一键分享卡片、自定义桌布。全离线可用，无需登录。附情侣天数计算、生日提醒、纪念卡片教程。",
+    ogTitle:"纪念日倒数·日记本｜离线生日提醒与情侣天数记录 App",
+    ogDesc:"记住每一个重要日子：纪念日、生日、约会倒数，加照片、写日记、分享卡片、自定义桌布，全离线可用。",
+    appName:"纪念日倒数·日记本",
+    appSubtitle:"离线生日提醒 · 情侣天数记录 · 照片相册",
+    heroTitle:"记住每一个重要日子，<br>倒数属于你们的每一天",
+    heroDesc:"把纪念日、生日、约会加入 App，自动倒数天数；可上传照片、写下日记、一键生成精美海报分享或保存，还能自定义应用桌布。可离线使用，无需登录。",
+    btnPlay:"在 Google Play 下载",
+    btnHuawei:"在华为应用市场下载",
+    storeHint:"华为手机用户建议使用应用市场版本",
+    img1:"s1.jpg",
+    img2:"s2.jpg",
+    img3:"s3.jpg",
+    img4:"s4.jpg",
+    img5:"s5.jpg",
+    shot1Alt:"App 倒数主界面截图",
+    shot2Alt:"照片与日记功能截图",
+    shot3Alt:"纪念卡片分享界面截图",
+    shot4Alt:"App 备份与导出功能截图",
+    shot5Alt:"桌布自定义设置界面截图",
+    featureTitle:"功能介绍",
+    f1Title:"纪念日倒数",
+    f1Desc:"输入日期，自动计算距离下个纪念日或倒数日还有多久，例如结婚周年纪念日、第一次约会、发薪日、缴费到期、重要会议等，App会7天内到期提醒，让你可提前准备。",
+    f2Title:"生日提醒",
+    f2Desc:"为家人与朋友记下生日，提前提醒，不再错过重要约会。",
+    f3Title:"照片相册与日记",
+    f3Desc:"每个日子都能加上照片与备忘，留下当下的心情与回忆；日记本可一键生成海报，分享或保存。",
+    f4Title:"一键分享卡片",
+    f4Desc:"挑选照片，生成精美纪念日海报，直接分享给另一半或朋友。",
+    f5Title:"自定义桌布",
+    f5Desc:"内置多张免费桌布，打造专属于你的个性化界面。桌布还支持从相册上传。",
+    f6Title:"离线 · 无需登录",
+    f6Desc:"数据保留在手机本机，不需注册账号，无网络也能使用。",
+    guideTitle:"使用教程",
+    g1Title:"一、在一起多少天？情侣天数怎么算",
+    tagCoupleDays:"在一起多少天",
+    tagCoupleCount:"情侣倒数",
+    tagStartDate:"起始日期",
+    g1p1:"天数计算唯一的关键是起始日期，一般为：",
+    g1li1:"确定交往当天（最常见）",
+    g1li2:"第一次见面或第一次约会",
+    g1li3:"正式告白的那天",
+    g1h5:"App 里设置步骤",
+    g1ol1:"新增一个累计日项目，输入名称（例如「遇见你的那一刻」）。",
+    g1ol2:"选择起始日期。",
+    g1ol3:"保存后，主界面会显示「至今已经 X 天」。",
+    g1q1:"Q：可以同时记录多段起始日吗？",
+    g1a1:"可以，每个项目独立计算，互不影响，也可用来记录结婚纪念日、认识纪念日等。",
+    g1q2:"Q：换手机后天数会不见吗？",
+    g1a2:"数据保存在手机本地，建议定期用内置备份功能导出，换机再导入即可保留天数与照片。",
+    g1q3:"Q：没有网络能计算吗？",
+    g1a3:"可以，天数计算完全在本地完成，飞行模式下也能正常显示。",
+    g2Title:"二、离线生日提醒怎么设置？不怕遗漏重要日子。",
+    tagBirthRemind:"生日提醒",
+    tagNotifyPerm:"通知权限",
+    tagLunar:"农历生日",
+    g2p1:"「收不到推送提醒」大多数是权限问题，请依次检查：",
+    g2li1:"系统设置 › 应用 › 本 App › 通知 › 允许通知。",
+    g2li2:"确认通知通道没有被关闭。",
+    g2li3:"把 App 加入电池优化白名单，避免后台被系统清理。",
+    g2li4:"华为、小米、OPPO、vivo 等品牌还需要在自启动管理中允许。",
+    g2h5:"提前几天提醒最合适？",
+    g2li5:"当天早上：只要一句祝福，不需要准备礼物。",
+    g2li6:"提前 1‑3 天：需要订蛋糕、订餐厅。",
+    g2li7:"提前 7 天：要买礼物、安排行程。",
+    g2li8:"提前 14 天以上：跨城市或者跨国寄送。",
+    g2note:"本App默认「7天内到期提醒」给你充足时间准备，买礼物、订花、订餐厅。",
+    g2p2:"<strong>农历与公历</strong>：公历直接输入出生年月日；农历选择农历模式后输入农历月日，App会换算成每年对应的公历日期。农历每年对应的公历日期都不同，不要用记录公历日期的方式记录农历生日。",
+    g2p3:"提醒排程在手机本地，不需联网也不用账号，飞行模式依旧会提醒。真正会影响的是：手机关机没电、后台限制过严、清除App数据。",
+    g2q1:"Q：一定要填写电话吗？",
+    g2a1:"不用，只需要名字和日期，App不强制填电话，也不会读取联系人。",
+    g2q2:"Q：提醒会不会半夜响？",
+    g2a2:"提醒时间可以自行设置，建议设置早上9点左右。",
+    g2q3:"Q：数据会上传服务器吗？",
+    g2a3:"主打完全离线，生日数据保存在手机本地，无需账号，没有云端同步。",
+    g3Title:"三、纪念卡片怎么做？用照片分享给另一半",
+    tagCard:"纪念卡片",
+    tagPhotoBg:"照片背景",
+    tagSocialShare:"社群分享",
+    g3h5:"挑选照片",
+    g3li1:"合照：注意两个人脸部光线不要一明一暗。",
+    g3li2:"有意义场景：第一次旅行、第一次约会地点，比摆拍更有故事。",
+    g3li3:"局部特写：牵手、两杯咖啡、电影票，留白多，适合加文字。",
+    g3note:"挑选照片三点检查：主体清晰、背景不乱、上方留有干净区域放置文字。",
+    g3h52:"制作与分享步骤",
+    g3ol1:"打开对应的纪念日项目，点击「分享卡片」。",
+    g3ol2:"选择一张照片做背景，可以选免费内置桌布或者从相册上传。",
+    g3ol3:"确认天数文字正确，按需修改文字。",
+    g3ol4:"保存到相册，或直接分享到 WhatsApp、facebook、IG、微信、小红书等。",
+    g3q1:"Q：生成卡片可以保存吗？",
+    g3a1:"可以，生成卡片可以直接保存相册或分享。",
+    ctaTitle:"开始记录你的每一个重要日子",
+    privacyLinkText:"隐私政策"
+  },
+  "en": {
+    title:"Love Diary Countdown｜Offline Birthday Reminder & Couple Days Tracker App",
+    description:"Free anniversary countdown app: track relationship days, birthday reminders, date countdown, add photos & diary, share cards, custom wallpaper. Fully offline, no‑login required. Tutorials for couple day counting, birthday alerts, memory cards.",
+    ogTitle:"Love Diary Countdown｜Offline Birthday Reminder & Couple Days Tracker App",
+    ogDesc:"Remember important dates: anniversaries, birthdays, date countdown. Add photos, write diaries, share cards, custom wallpapers. Works fully offline.",
+    appName:"Love Diary Countdown",
+    appSubtitle:"Offline Birthday Reminder · Couple Day Counter · Photo Album",
+    heroTitle:"Remember every precious moment,<br>count down your special days",
+    heroDesc:"Add anniversaries, birthdays and dates to the App for automatic day counting. Attach photos, write diaries, generate beautiful posters for share or save. Customize wallpaper. Fully offline, no account login needed.",
+    btnPlay:"Download on Google Play",
+    btnHuawei:"Download on Huawei AppGallery",
+    storeHint:"Huawei users please use AppGallery version",
+    img1:"e1.jpg",
+    img2:"e2.jpg",
+    img3:"e3.jpg",
+    img4:"e4.jpg",
+    img5:"e5.jpg",
+    shot1Alt:"App main countdown screen screenshot",
+    shot2Alt:"Photo & diary feature screenshot",
+    shot3Alt:"Memory card share UI screenshot",
+    shot4Alt:"App backup export screenshot",
+    shot5Alt:"Custom wallpaper settings screenshot",
+    featureTitle:"Features",
+    f1Title:"Anniversary Countdown",
+    f1Desc:"Input dates to automatically calculate remaining days for anniversaries, first dates, payday, bill due dates, meetings. App alerts within 7 days before due date so you can prepare ahead.",
+    f2Title:"Birthday Reminder",
+    f2Desc:"Log birthdays for family and friends, get advance alerts so you never miss important dates.",
+    f3Title:"Photo Album & Diary",
+    f3Desc:"Attach photos and notes for each memory. Generate share‑ready posters from your diary entries.",
+    f4Title:"One‑Tap Share Cards",
+    f4Desc:"Pick photos and create elegant anniversary posters to send to your partner or friends.",
+    f5Title:"Custom Wallpaper",
+    f5Desc:"Use built‑in free wallpapers or import your own photos from gallery for personalized look.",
+    f6Title:"Offline · No Login",
+    f6Desc:"All data stays locally on your phone. No registration, internet connection not required.",
+    guideTitle:"User Guide",
+    g1Title:"1. How to count days since you started dating",
+    tagCoupleDays:"Days together",
+    tagCoupleCount:"Couple countdown",
+    tagStartDate:"Start date",
+    g1p1:"The core value for day calculation is your starting date, common choices:",
+    g1li1:"The official day you became a couple (most used)",
+    g1li2:"First meet‑up or first date",
+    g1li3:"Day of your confession",
+    g1h5:"Setup steps inside App",
+    g1ol1:"Create a cumulative‑day item and give it a name e.g. The day I met you.",
+    g1ol2:"Select your starting date.",
+    g1ol3:"Save, main screen will show X days since that date.",
+    g1q1:"Q: Can I track multiple start‑dates at the same time?",
+    g1a1:"Yes, every entry calculates independently. You can log wedding anniversaries, first‑meet anniversaries and more.",
+    g1q2:"Q: Will I lose day count when switching phones?",
+    g1a2:"Data is stored locally. Please export backup regularly, import on new phone to keep days and photos.",
+    g1q3:"Q: Does counting work without internet?",
+    g1a3:"Yes, all calculations run locally, works under airplane mode.",
+    g2Title:"2. Setting offline birthday reminders & avoid missing dates",
+    tagBirthRemind:"Birthday reminder",
+    tagNotifyPerm:"Notification permission",
+    tagLunar:"Lunar birthday",
+    g2p1:"Most no‑alert issues come from permission settings. Check items below:",
+    g2li1:"System Settings › Apps › This App › Notifications › Allow notifications.",
+    g2li2:"Make sure notification channels are not muted.",
+    g2li3:"Add this App to battery‑optimization whitelist to prevent system killing background.",
+    g2li4:"For Huawei, Xiaomi, OPPO, vivo: enable auto‑start permission in system manager.",
+    g2h5:"How many days ahead should I set reminders?",
+    g2li5:"Morning on event‑day: simple wishes with no gift preparation needed.",
+    g2li6:"1‑3 days ahead: order cakes or book restaurants.",
+    g2li7:"7 days ahead: buy gifts and arrange plans.",
+    g2li8:"14+ days ahead: cross‑city or international delivery.",
+    g2note:"Default alert: notify within 7‑days before due date for gift, flower and restaurant preparation.",
+    g2p2:"<strong>Lunar vs Gregorian</strong>: input Gregorian birthday directly. For lunar birthdays enable lunar mode and input lunar month‑day. App converts it to corresponding Gregorian date each year. Lunar dates shift every year, do NOT store lunar birthdays as fixed Gregorian dates.",
+    g2p3:"Reminder schedules run locally, no internet or account required, still trigger under airplane mode. Reminders fail if phone power‑off, strict background limits or app data cleared.",
+    g2q1:"Q: Must I fill phone number?",
+    g2a1:"No, only name + date needed. App never requires phone number nor reads contacts.",
+    g2q2:"Q: Will reminders fire in midnight?",
+    g2a2:"You can customize reminder time, recommended around 9 AM.",
+    g2q3:"Q: Is my data uploaded to server?",
+    g2a3:"Fully offline design, birthday data stored locally only, no cloud sync and no account needed.",
+    g3Title:"3. How to create memory cards & share photos with partner",
+    tagCard:"Memory card",
+    tagPhotoBg:"Photo background",
+    tagSocialShare:"Social share",
+    g3h5:"Pick suitable photos",
+    g3li1:"Couple photos: avoid uneven lighting on faces.",
+    g3li2:"Meaningful scene shots: first trip, first‑date location tell better stories than posed shots.",
+    g3li3:"Close‑ups: holding hands, coffee cups, movie tickets with clean empty space great for text overlay.",
+    g3note:"Photo checklist: clear subject, non‑cluttered background, clean top area for text overlay.",
+    g3h52:"Create & share steps",
+    g3ol1:"Open target anniversary entry and tap Share Card.",
+    g3ol2:"Choose photo background, use built‑in wallpaper or import from gallery.",
+    g3ol3:"Verify day‑count text and edit text if needed.",
+    g3ol4:"Save to gallery or share directly to WhatsApp, Facebook, IG and other apps.",
+    g3q1:"Q: Can generated cards be saved?",
+    g3a1:"Yes, you can save output image to gallery or share immediately.",
+    ctaTitle:"Start tracking all your important moments",
+    privacyLinkText:"Privacy Policy"
+  }
+};
+
+// 偵測瀏覽器語言，回退到繁體中文（每次打開都重新讀取，不做任何持久化）
+function getBrowserLangKey(){
+  const lang = navigator.language || navigator.userLanguage;
+  if(lang.startsWith("zh-CN")) return "zh-CN";
+  if(lang.startsWith("zh-TW") || lang.startsWith("zh-HK")) return "zh-Hant";
+  return "en";
+}
+
+function applyI18n(langKey){
+  const dict = i18nTexts[langKey];
+  document.documentElement.lang = langKey;
+
+  // 更新下拉按鈕顯示文字
+  const langLabelMap = {
+    "zh-Hant":"繁體中文",
+    "zh-CN":"简体中文",
+    "en":"English"
+  };
+  document.querySelector(".lang-current").textContent = langLabelMap[langKey];
+
+  // 普通文字 data‑i18n
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.getAttribute("data-i18n");
+    if(dict[k]) el.innerHTML = dict[k];
+  });
+  // meta description
+  document.querySelectorAll('[data-i18n-meta]').forEach(el=>{
+    const k = el.getAttribute("data-i18n-meta");
+    if(dict[k]) el.setAttribute("content", dict[k]);
+  });
+  // og meta
+  document.querySelectorAll('[data-i18n-og]').forEach(el=>{
+    const k = el.getAttribute("data-i18n-og");
+    if(dict[k]) el.setAttribute("content", dict[k]);
+  });
+  // img alt
+  document.querySelectorAll('[data-i18n-alt]').forEach(el=>{
+    const k = el.getAttribute("data-i18n-alt");
+    if(dict[k]) el.setAttribute("alt", dict[k]);
+  });
+  // 多语言图片src
+  document.querySelectorAll('[data-i18n-src]').forEach(el=>{
+    const k = el.getAttribute("data-i18n-src");
+    if(dict[k]) el.src = dict[k];
+  });
+
+  // 高亮當前選中按鈕
+  document.querySelectorAll(".lang-menu button").forEach(btn=>{
+    btn.classList.toggle("active", btn.dataset.lang === langKey);
+  });
+}
+
+// 語言下拉UI事件
+const langBtn = document.querySelector(".lang-btn");
+const langMenu = document.querySelector(".lang-menu");
+
+langBtn.addEventListener("click",function(e){
+  e.stopPropagation();
+  langMenu.classList.toggle("show");
+});
+// 點擊頁面外部關閉下拉
+document.addEventListener("click",function(){
+  langMenu.classList.remove("show");
+});
+
+// 手動切換語言（只本次頁面生效，**不寫入任何存儲**）
+document.querySelectorAll(".lang-menu button").forEach(btn=>{
+  btn.addEventListener("click",function(e){
+    e.stopPropagation();
+    const selectedLang = this.dataset.lang;
+    applyI18n(selectedLang);
+    langMenu.classList.remove("show");
+  });
+});
+
+document.addEventListener("DOMContentLoaded", function(){
+  // 頁面載入永遠使用瀏覽器偵測語言，沒有任何本地存儲讀取
+  const initLang = getBrowserLangKey();
+  applyI18n(initLang);
+});
+
+// ===== 商店按鈕點擊統計 =====
+document.querySelectorAll('.store-btn').forEach(function(btn){
+ btn.addEventListener('click', function(){
+ if (typeof gtag === 'function') {
+ gtag('event', 'store_click', {
+ store: btn.dataset.store,
+ page: 'landing'
+ });
+ }
+ });
+});
+</script>
+</body></html>
